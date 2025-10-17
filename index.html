@@ -19,31 +19,27 @@
         document.getElementById("number").innerHTML = randomNumber;
         console.log(randomNumber);
 
-        //set up counter for loop
-        let i = 0
+        //set up counter for loop starting at 1 because they will have one guess already
+        let i = 1
 
-        // do while loop for counting the code since we need to run it at the very least once
-        do{
-            // if else case for comparing random number to user number
-            if (uNumber == randomNumber){
-                i++;
-                //creating answer text so it can be put in an alert
-                answer=(`You guessed it in ${i} guesses!`);
-                // post it as an alert
-                alert(`${answer}`)
-                // log all numbers to the console
-                console.log(answer);
-                document.getElementById("result").innerHTML = answer;
-            } else if(uNumber > randomNumber){
-                uNumber=prompt("Too high, guess again.");
-                i++;
-                console.log(i);
+        // Use a for loop to loop through high vs low if you are not equal to random number
+        for (i; uNumber!=randomNumber; i++){
+            if (uNumber > randomNumber){
+                uNumber=prompt("Too high, guess again."); 
+                console.log('guess count:'+i);
             } else {
                 uNumber = prompt("Too low, guess again.");
-                i++;
-                console.log(i);
+                console.log('guess count:'+i);
             }
-        } while (uNumber != randomNumber);
+        }
+
+        // Will only execute after the for loop
+        //creating answer text so it can be put in an alert
+            answer=(`You guessed it in ${i} guesses!`);
+
+        //     // log all numbers to the console
+            console.log(answer);
+            document.getElementById("result").innerHTML = answer;
     </script>
 
  </body>
